@@ -87,7 +87,7 @@ if st.button("Résoudre le problème", type="primary"):
     x = pulp.LpVariable("x", lowBound=0)
     y = pulp.LpVariable("y", lowBound=0)
 
-   probleme += c1*x + c2*y
+    probleme += c1*x + c2*y
 
     for a, b, signe, d in contraintes:
         if signe == "<=":
