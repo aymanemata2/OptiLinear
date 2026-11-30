@@ -122,9 +122,8 @@ if st.button("Résoudre le problème", type="primary"):
 
     solution = None
 
-    if resultat.status_str == "Optimal":
+       if statut == "Optimal":
         solution = (pulp.value(x), pulp.value(y))
-
   
     fig, sommets = tracer_graphique(
         contraintes, c1, c2, solution
