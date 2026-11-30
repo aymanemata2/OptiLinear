@@ -84,8 +84,8 @@ if st.button("Résoudre le problème", type="primary"):
 
     probleme = pulp.LpProblem("Optimisation", sens)
 
-    x = probleme.add_variable("x", lowBound=0)
-    y = probleme.add_variable("y", lowBound=0)
+    x = pulp.LpVariable("x", lowBound=0)
+    y = pulp.LpVariable("y", lowBound=0)
 
     probleme += c1*x + c2*y
 
