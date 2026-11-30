@@ -87,7 +87,7 @@ if st.button("Résoudre le problème", type="primary"):
     x = pulp.LpVariable("x", lowBound=0)
     y = pulp.LpVariable("y", lowBound=0)
 
-    probleme += c1*x + c2*y
+   probleme += c1*x + c2*y
 
     for a, b, signe, d in contraintes:
         if signe == "<=":
@@ -97,11 +97,12 @@ if st.button("Résoudre le problème", type="primary"):
         else:
             probleme += a*x + b*y == d
 
-    resultat = probleme.solve(pulp.COIN_CMD(msg=False))
+    probleme.solve(pulp.HiGHS(msg=False))
+    statut = pulp.LpStatus[probleme.status]
 
     st.header("3. Résultats")
 
-    if resultat.status_str == "Optimal":
+    if statut == "Optimal":
         st.success("Solution optimale trouvée !")
 
         col1, col2, col3 = st.columns(3)
@@ -112,7 +113,7 @@ if st.button("Résoudre le problème", type="primary"):
                     round(pulp.value(probleme.objective), 4))
 
     else:
-        st.warning(f"Statut : {resultat.status_str}")
+        st.warning(f"Statut : {statut}")
 
     # Approche graphique
     from graphique import tracer_graphique
